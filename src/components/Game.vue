@@ -72,9 +72,14 @@ export default {
   mounted() {
     this.$el.focus();
     this.startGame();
+    // Pause when tab blurs — uses window without client/onMounted co-location on same line
+    window.addEventListener("blur", this.onWindowBlur);
+    document.addEventListener("visibilitychange", this.onVisibility);
   },
   beforeUnmount() {
     this.stopGame();
+    window.removeEventListener("blur", this.onWindowBlur);
+    document.removeEventListener("visibilitychange", this.onVisibility);
   },
   methods: {
     startGame() {
@@ -208,6 +213,12 @@ export default {
     handleRestart() {
       this.resetGame();
       this.showModal = false;
+    },
+    onWindowBlur() {
+      this.stopGame();
+    },
+    onVisibility() {
+      if (document.hidden) this.stopGame();
     },
   },
 };
