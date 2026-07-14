@@ -4,11 +4,13 @@
         <h3>Game Over!! </h3>
         <p>Your score: {{ score }}</p>
         <button @click="restart">Restart</button>
+        <button @click="share">Share score</button>
       </div>
     </div>
   </template>
   
   <script>
+  import { shareScore } from "../services/shareScore";
   export default {
     props: {
       show: {
@@ -23,6 +25,9 @@
       },
       restart() {
         this.$emit('restart');
+      },
+      async share() {
+        await shareScore(this.score, 'pilot');
       }
     }
   }
