@@ -25,7 +25,7 @@
       :positionX="enemy.x"
       :positionY="enemy.y"
     />
-    <div class="score">Score: {{ score }}</div>
+    <ScoreHud :score="score" />
     <div class="game-title">Space Shooter Game</div>
     <div class="lives">Lives: {{ lives }}</div>
     <div>
@@ -45,6 +45,7 @@ import Bullet from "./Bullet.vue";
 import Asteroid from "./Asteroid.vue";
 import Enemy from "./Enemy.vue";
 import GameOverModalDialog from "./GameOverModalDialog.vue";
+import ScoreHud from "./ScoreHud.vue";
 
 export default {
   components: {
@@ -53,6 +54,7 @@ export default {
     Asteroid,
     Enemy,
     GameOverModalDialog,
+    ScoreHud,
   },
   data() {
     return {
