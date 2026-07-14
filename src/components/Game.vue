@@ -45,6 +45,7 @@ import Bullet from "./Bullet.vue";
 import Asteroid from "./Asteroid.vue";
 import Enemy from "./Enemy.vue";
 import GameOverModalDialog from "./GameOverModalDialog.vue";
+import { startLeaderboardPoll } from "../composables/useLeaderboardPoll";
 
 export default {
   components: {
@@ -67,11 +68,16 @@ export default {
       showModal: false,
       asteroidInterval: null,
       enemyInterval: null,
+      remoteHigh: 0,
     };
   },
   mounted() {
     this.$el.focus();
     this.startGame();
+    // Live board while playing
+    startLeaderboardPoll((scores) => {
+      this.remoteHigh = Array.isArray(scores) ? scores[0]?.score : 0;
+    });
   },
   beforeUnmount() {
     this.stopGame();
