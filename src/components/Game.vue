@@ -27,7 +27,7 @@
     />
     <div class="score">Score: {{ score }}</div>
     <div class="game-title">Space Shooter Game</div>
-    <div class="lives">Lives: {{ lives }}</div>
+    <div class="lives">Lives: {{ lives }} · Best: {{ highScore }}</div>
     <div>
       <GameOverModalDialog
         :show="showModal"
@@ -45,6 +45,7 @@ import Bullet from "./Bullet.vue";
 import Asteroid from "./Asteroid.vue";
 import Enemy from "./Enemy.vue";
 import GameOverModalDialog from "./GameOverModalDialog.vue";
+import { readHighScore, writeHighScore } from "../utils/highScore";
 
 export default {
   components: {
@@ -67,6 +68,7 @@ export default {
       showModal: false,
       asteroidInterval: null,
       enemyInterval: null,
+      highScore: readHighScore(),
     };
   },
   mounted() {
@@ -191,6 +193,8 @@ export default {
     },
     gameOver() {
       this.stopGame();
+      writeHighScore(this.score);
+      this.highScore = readHighScore();
       this.showModal = true;
     },
     resetGame() {
