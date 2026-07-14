@@ -1,0 +1,45 @@
+name: AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+concurrency:
+  group: ai-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ai-review:
+    name: AI Review
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: AI code review (intelligence pilot — advisory)
+        id: review
+        uses: abhisharma30/ai-code-review@feat/senior-intelligence
+        continue-on-error: true
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          provider: none
+          intelligence: 'true'
+          config-path: .ai-review.yaml
+          base-sha: ${{ github.event.pull_request.base.sha }}
+          head-sha: ${{ github.event.pull_request.head.sha }}
+          fail-on: error
+          post-comments: 'true'
+          advisory: 'true'
+
+      - name: Pilot metrics
+        if: always()
+        run: |
+          echo "### Pilot metrics" >> "$GITHUB_STEP_SUMMARY"
+          echo "- conclusion: ${{ steps.review.outputs.conclusion }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- findings-count: ${{ steps.review.outputs.findings-count }}" >> "$GITHUB_STEP_SUMMARY"
