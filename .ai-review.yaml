@@ -1,0 +1,19 @@
+version: 1
+
+extends:
+  - frontend-base
+  - vue-nuxt
+
+product_context: |
+  Space Shooter — Vue 3 canvas-style browser game (spaceship, asteroids, enemies).
+  Client-only SPA (vue-cli). Score/lives HUD, keyboard controls, game-over modal.
+  Pilot repo for senior-intelligence evaluation; not a production commerce site.
+
+gate:
+  check_name: AI Review
+  fail_on: error
+  advisory_branch_patterns:
+    - 'hotfix/**'
+    - 'hotfix/*'
+
+custom_rules: []
