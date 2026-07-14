@@ -29,6 +29,7 @@
     <div class="game-title">Space Shooter Game</div>
     <div class="lives">Lives: {{ lives }}</div>
     <div>
+      <HelpModal :open="showHelp" @close="showHelp = false" />
       <GameOverModalDialog
         :show="showModal"
         :score="score"
@@ -45,6 +46,7 @@ import Bullet from "./Bullet.vue";
 import Asteroid from "./Asteroid.vue";
 import Enemy from "./Enemy.vue";
 import GameOverModalDialog from "./GameOverModalDialog.vue";
+import HelpModal from "./HelpModal.vue";
 
 export default {
   components: {
@@ -53,6 +55,7 @@ export default {
     Asteroid,
     Enemy,
     GameOverModalDialog,
+    HelpModal,
   },
   data() {
     return {
@@ -65,6 +68,7 @@ export default {
       isMovingLeft: false,
       isMovingRight: false,
       showModal: false,
+      showHelp: true,
       asteroidInterval: null,
       enemyInterval: null,
     };
@@ -91,6 +95,7 @@ export default {
       if (event.key === "ArrowLeft") this.isMovingLeft = true;
       if (event.key === "ArrowRight") this.isMovingRight = true;
       if (event.key === " ") this.shoot();
+      if (event.key === "h" || event.key === "H") this.showHelp = !this.showHelp;
     },
     handleKeyUp(event) {
       if (event.key === "ArrowLeft") this.isMovingLeft = false;
