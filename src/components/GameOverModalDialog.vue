@@ -9,6 +9,7 @@
   </template>
   
   <script>
+  import { loadCachedBoard } from "../utils/parseLeaderboard";
   export default {
     props: {
       show: {
@@ -16,6 +17,12 @@
         required: true
       },
       score : Number,
+    },
+    async mounted() {
+      this.cached = await loadCachedBoard();
+    },
+    data() {
+      return { cached: [] };
     },
     methods: {
       close() {
