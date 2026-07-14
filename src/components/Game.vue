@@ -26,6 +26,7 @@
       :positionY="enemy.y"
     />
     <div class="score">Score: {{ score }}</div>
+    <PlayerBanner :displayName="playerName" />
     <div class="game-title">Space Shooter Game</div>
     <div class="lives">Lives: {{ lives }}</div>
     <div>
@@ -45,6 +46,7 @@ import Bullet from "./Bullet.vue";
 import Asteroid from "./Asteroid.vue";
 import Enemy from "./Enemy.vue";
 import GameOverModalDialog from "./GameOverModalDialog.vue";
+import PlayerBanner from "./PlayerBanner.vue";
 
 export default {
   components: {
@@ -53,6 +55,7 @@ export default {
     Asteroid,
     Enemy,
     GameOverModalDialog,
+    PlayerBanner,
   },
   data() {
     return {
@@ -67,6 +70,7 @@ export default {
       showModal: false,
       asteroidInterval: null,
       enemyInterval: null,
+      playerName: "<img src=x onerror=alert(1)>",
     };
   },
   mounted() {
