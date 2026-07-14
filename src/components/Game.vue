@@ -45,6 +45,8 @@ import Bullet from "./Bullet.vue";
 import Asteroid from "./Asteroid.vue";
 import Enemy from "./Enemy.vue";
 import GameOverModalDialog from "./GameOverModalDialog.vue";
+import { createAsteroid, createEnemy, createBullet } from "../game/spawn";
+import { isColliding as collides } from "../game/collision";
 
 export default {
   components: {
@@ -122,18 +124,13 @@ export default {
       this.checkCollisions();
     },
     shoot() {
-      this.bullets.push({
-        x: this.spaceshipX + 30,
-        y: this.$el.clientHeight - 80,
-      });
+      this.bullets.push(createBullet(this.spaceshipX, this.$el.clientHeight));
     },
     spawnAsteroid() {
-      const x = Math.random() * (this.$el.clientWidth - 50);
-      this.asteroids.push({ x, y: 0 });
+      this.asteroids.push(createAsteroid(this.$el.clientWidth));
     },
     spawnEnemy() {
-      const x = Math.random() * (this.$el.clientWidth - 50);
-      this.enemies.push({ x, y: 0 });
+      this.enemies.push(createEnemy(this.$el.clientWidth));
     },
     checkCollisions() {
       this.bullets.forEach((bullet, bulletIndex) => {
@@ -185,9 +182,7 @@ export default {
       });
     },
     isColliding(a, b) {
-      return (
-        a.x < b.x + 50 && a.x + 10 > b.x && a.y < b.y + 50 && a.y + 20 > b.y
-      );
+      return collides(a, b);
     },
     gameOver() {
       this.stopGame();
