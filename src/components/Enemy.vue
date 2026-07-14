@@ -3,6 +3,7 @@
 </template>
 
 <script>
+// spawn-refactor: keep presentational only
 export default {
   props: {
     positionX: Number,
